@@ -165,6 +165,10 @@ class FileSettings:
             return float(value)
  
         integer_digits, decimal_digits = self.number_format or (2, 5)
+        if integer_digits is None:
+            integer_digits = 2
+        if decimal_digits is None:
+            decimal_digits = 5
 
         if self.zeros == 'leading':
             value = self._pad + value # pad with zeros to ensure we have enough decimals

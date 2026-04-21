@@ -96,6 +96,11 @@ def test_format():
         assert value == settings.parse_gerber_value(string)
         assert string == settings.write_gerber_value(value)
 
+
+def test_parse_format_defaults_when_number_format_contains_none():
+    settings = FileSettings(number_format=(None, None), zeros='leading')
+    assert settings.parse_gerber_value('12345') == 0.12345
+
 def test_parse_format_validation():
     for fmt in (7,5), (5,8), (13,1):
         with pytest.raises(ValueError):
